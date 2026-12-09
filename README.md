@@ -1,6 +1,6 @@
 # 🍽️ Smart Canteen Management System
 
-\<p align="center">   \<b>A Smart Digital Food Ordering and Canteen Management Platform\</b> \</p>
+
 
 ## 📖 Project Overview
 
@@ -271,6 +271,4 @@ The Smart Canteen Management System provides a convenient and efficient solution
 
 ---
 
-\<p align="center">
-&#x20; \<b>Made with ❤️ by the Smart Canteen Team\</b>
-\</p>
+
