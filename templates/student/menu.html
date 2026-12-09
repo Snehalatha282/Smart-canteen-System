@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+<section class="content-section menu-page">
+  <span class="eyebrow">OUR MENU</span>
+  <h1>Find your favourite food</h1>
+  <form method="get" class="menu-filter">
+    <input name="q" value="{{ search_query or '' }}" placeholder="Search food">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for category in categories %}
+        <option value="{{ category.id }}" {% if selected_category_id == category.id %}selected{% endif %}>{{ category.category_name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Search</button>
+  </form>
+  <div class="food-grid">
+  {% for item in food_items %}
+    <article class="card-modern food-card">
+      <div class="food-card-img-wrapper">
+        <img class="food-card-img" src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}" onerror="this.src='{{ url_for('static', filename='images/default_food.png') }}'">
+        {% if item.category %}<span class="food-category-pill">{{ item.category.category_name }}</span>{% endif %}
+        <span class="food-avail-pill {% if item.availability %}food-avail-true{% else %}food-avail-false{% endif %}">{% if item.availability %}Available{% else %}Unavailable{% endif %}</span>
+      </div>
+      <div class="food-card-body">
+        <h3><a href="{{ url_for('student.food_detail', item_id=item.id) }}">{{ item.name }}</a></h3>
+        <p>{{ item.description }}</p>
+        <div class="food-card-footer">
+          <strong class="food-price-tag">{{ item.price | currency }}</strong>
+          <a class="btn-canteen-primary btn-small" href="{{ url_for('student.food_detail', item_id=item.id) }}">View</a>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

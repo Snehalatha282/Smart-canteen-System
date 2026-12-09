@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Smart Canteen{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-inner">
+    <span class="hero-badge">Fresh · Fast · Affordable</span>
+    <h1 class="hero-title">Good food, <span class="hero-accent">made simple.</span></h1>
+    <p class="hero-subtitle">Browse today’s canteen menu and place your order in a few clicks.</p>
+    <a class="btn-canteen-primary" href="{{ url_for('student.menu') }}">Explore Menu</a>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">TODAY'S PICKS</span>
+      <h2>Featured Items</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('student.menu') }}">View full menu →</a>
+  </div>
+  <div class="food-grid">
+  {% for item in featured_items %}
+    <article class="card-modern food-card">
+      <div class="food-card-img-wrapper">
+        <img class="food-card-img" src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}" onerror="this.src='{{ url_for('static', filename='images/default_food.png') }}'">
+        {% if item.category %}<span class="food-category-pill">{{ item.category.category_name }}</span>{% endif %}
+      </div>
+      <div class="food-card-body">
+        <h3><a href="{{ url_for('student.food_detail', item_id=item.id) }}">{{ item.name }}</a></h3>
+        <p>{{ item.description }}</p>
+        <div class="food-card-footer">
+          <strong class="food-price-tag">{{ item.price | currency }}</strong>
+          <a class="btn-canteen-primary btn-small" href="{{ url_for('student.food_detail', item_id=item.id) }}">View</a>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

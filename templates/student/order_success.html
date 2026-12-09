@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed{% endblock %}
+{% block content %}
+<h1>Order confirmed</h1>
+<p>Order number: {{ order.order_number }}</p>
+<p>Status: {{ order.order_status }}</p>
+{% endblock %}

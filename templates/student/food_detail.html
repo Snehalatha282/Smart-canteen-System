@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<h1>{{ item.name }}</h1>
+<p>{{ item.description }}</p>
+<strong>{{ item.price | currency }}</strong>
+{% if item.availability %}
+<form method="post" action="{{ url_for('orders.add_to_cart', item_id=item.id) }}"><button type="submit">Add to cart</button></form>
+{% else %}
+<p>Currently unavailable</p>
+{% endif %}
+{% endblock %}

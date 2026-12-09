@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sales Report{% endblock %}
+{% block content %}
+<h1>Sales Report</h1>
+<p>{{ total_orders }} orders</p>
+<p>{{ total_sales | currency }} total sales</p>
+{% endblock %}

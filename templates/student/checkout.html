@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<form method="post">
+  <label>Payment
+    <select name="payment_method">
+      <option>Cash at Counter</option>
+      <option>UPI (Simulation)</option>
+    </select>
+  </label>
+  <p>Total: {{ total_amount | currency }}</p>
+  <button type="submit">Place Order</button>
+</form>
+{% endblock %}

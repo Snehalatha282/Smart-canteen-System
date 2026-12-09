@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>{{ user.name }}'s Dashboard</h1>
+<p>{{ total_orders_count }} total orders</p>
+<h2>Active Orders</h2>
+{% for order in active_orders %}
+  <p><a href="{{ url_for('orders.track_order', order_number=order.order_number) }}">{{ order.order_number }} - {{ order.order_status }}</a></p>
+{% endfor %}
+<h2>Recent Orders</h2>
+{% for order in recent_orders %}
+  <p>{{ order.order_number }} - {{ order.order_status }}</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+{% for order in orders %}
+  <p><a href="{{ url_for('orders.track_order', order_number=order.order_number) }}">{{ order.order_number }} - {{ order.order_status }}</a></p>
+{% else %}
+  <p>No orders found.</p>
+{% endfor %}
+{% endblock %}

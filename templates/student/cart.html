@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Your Cart</h1>
+{% for item in cart_items %}
+  <p>{{ item.food.name }} × {{ item.quantity }} - {{ item.subtotal | currency }}</p>
+{% else %}
+  <p>Your cart is empty.</p>
+{% endfor %}
+{% if cart_items %}<strong>Total: {{ total_amount | currency }}</strong>{% endif %}
+{% endblock %}

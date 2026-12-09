@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Manage Foods{% endblock %}
+{% block content %}
+<h1>Foods</h1>
+{% for item in food_items %}
+  <p>{{ item.name }} - {{ item.price | currency }} - {% if item.availability %}Available{% else %}Unavailable{% endif %}</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Order Details{% endblock %}
+{% block content %}
+<h1>Order {{ order.order_number }}</h1>
+<p>Status: {{ order.order_status }}</p>
+<p>Total: {{ order.total_amount | currency }}</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Food{% endblock %}
+{% block content %}
+<h1>{{ action }} Food</h1>
+<form method="post" enctype="multipart/form-data">
+  <label>Name <input name="name" value="{{ food.name if food else '' }}" required></label>
+  <label>Description <textarea name="description">{{ food.description if food else '' }}</textarea></label>
+  <label>Price <input name="price" type="number" step="0.01" value="{{ food.price if food else '' }}" required></label>
+  <label>Category <select name="category_id">{% for category in categories %}<option value="{{ category.id }}" {% if food and food.category_id == category.id %}selected{% endif %}>{{ category.category_name }}</option>{% endfor %}</select></label>
+  <label>Available <input name="availability" type="checkbox" {% if not food or food.availability %}checked{% endif %}></label>
+  <label>Image <input name="image" type="file"></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}
